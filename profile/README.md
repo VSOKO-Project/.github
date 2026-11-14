@@ -10,16 +10,17 @@ Students rate their teachers and courses. Administrators set the criteria,
 look at the ratings, export PDF reports, and read AI summaries of the feedback.
 Built for a university and running in production.
 
-[![App](https://img.shields.io/badge/App-vsoko.semao0.ru-2563eb?style=for-the-badge)](https://vsoko.semao0.ru)
-[![API](https://img.shields.io/badge/API-vsoko--api.semao0.ru-16a34a?style=for-the-badge)](https://vsoko-api.semao0.ru/health/live)
+[![App](https://img.shields.io/badge/App-vsoko.tech-2563eb?style=for-the-badge)](https://vsoko.tech)
+[![API](https://img.shields.io/badge/API-api.vsoko.tech-16a34a?style=for-the-badge)](https://api.vsoko.tech/health/live)
+[![Docs](https://img.shields.io/badge/Docs-system_guide-9333ea?style=for-the-badge)](https://github.com/VSOKO-Project/specs)
 
 ![C#](https://img.shields.io/badge/C%23-512BD4?logo=dotnet&logoColor=white)
 ![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-512BD4?logo=dotnet&logoColor=white)
-![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
+![Vue](https://img.shields.io/badge/Vue_3-35495E?logo=vuedotjs&logoColor=4FC08D)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?logo=docker&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white)
 ![Traefik](https://img.shields.io/badge/Traefik-24A1C1?logo=traefikproxy&logoColor=white)
 
 </div>
@@ -52,14 +53,18 @@ k6 load test from 33 to 13 ms at p95 and from 13 to 5 ms on average.
 <table>
 <tr><th>Product</th></tr>
 <tr>
-<td><a href="https://github.com/VSOKO-Project/vsoko-backend"><b>vsoko-backend</b></a> — REST API: sign-in and roles, feedback, ratings, PDF reports, AI summaries<br><sub>C# · ASP.NET Core · MediatR · EF Core · PostgreSQL · Redis · QuestPDF · Semantic Kernel</sub></td>
+<td><a href="https://github.com/VSOKO-Project/vsoko-backend"><b>vsoko-api</b></a> — REST API: sign-in and roles, feedback, ratings, PDF reports, AI summaries<br><sub>C# · ASP.NET Core · MediatR · EF Core · PostgreSQL · Redis · QuestPDF · Semantic Kernel</sub></td>
 </tr>
 <tr>
-<td><a href="https://github.com/VSOKO-Project/vsoko-frontend"><b>vsoko-frontend</b></a> — web app: feedback forms for students; criteria, ratings, reports, and summaries for admins<br><sub>React 19 · TypeScript · Vite · TanStack Query · Zustand · Recharts</sub></td>
+<td><a href="https://github.com/VSOKO-Project/vsoko-frontend"><b>vsoko-frontend</b></a> — web app: feedback forms for students; criteria, ratings, reports, and summaries for admins<br><sub>Vue 3 · TypeScript · Vite · Vue Router · Reka UI</sub></td>
+</tr>
+<tr><th>Documentation</th></tr>
+<tr>
+<td><a href="https://github.com/VSOKO-Project/specs"><b>specs</b></a> — roles, feedback periods, Excel import/export, architecture, API integration and operations<br><sub>Markdown · Mermaid · Source links</sub></td>
 </tr>
 <tr><th>Platform</th></tr>
 <tr>
-<td><a href="https://github.com/VSOKO-Project/vsoko-infra"><b>vsoko-infra</b></a> — reverse proxy with automatic TLS and the shared Docker network; deploy it first<br><sub>Traefik · Let's Encrypt · Docker Compose</sub></td>
+<td><a href="https://github.com/VSOKO-Project/vsoko-infra"><b>vsoko-infra</b></a> — PostgreSQL, Redis and secrets in the shared k3s cluster; deploy it first<br><sub>k3s · GitLab Agent · External Secrets · cluster Traefik / TLS</sub></td>
 </tr>
 </table>
 
@@ -67,10 +72,12 @@ k6 load test from 33 to 13 ms at p95 and from 13 to 5 ms on average.
 
 | I want to… | Go to |
 | --- | --- |
-| **see it live** | [vsoko.semao0.ru](https://vsoko.semao0.ru) |
-| **understand the backend** | [architecture](https://github.com/VSOKO-Project/vsoko-backend#architecture) → [MediatR pipeline](https://github.com/VSOKO-Project/vsoko-backend#mediatr-pipeline) → [auth and roles](https://github.com/VSOKO-Project/vsoko-backend#auth-and-roles) |
-| **deploy it myself** | [vsoko-infra](https://github.com/VSOKO-Project/vsoko-infra#quick-start) → [vsoko-api](https://github.com/VSOKO-Project/vsoko-backend#quick-start) → [vsoko-frontend](https://github.com/VSOKO-Project/vsoko-frontend#quick-start) |
-| **use the API** | [endpoints](https://github.com/VSOKO-Project/vsoko-backend#endpoints) |
+| **try the running app** | [vsoko.tech](https://vsoko.tech) — student feedback and administrator workspace |
+| **understand the product** | [roles and feedback](https://github.com/VSOKO-Project/specs/blob/main/product/feedback.md) → [periods and Excel import](https://github.com/VSOKO-Project/specs/blob/main/product/periods-and-import.md) |
+| **understand the system** | [service map](https://github.com/VSOKO-Project/specs/blob/main/architecture/system.md) → [data model](https://github.com/VSOKO-Project/specs/blob/main/architecture/data.md) → [flows](https://github.com/VSOKO-Project/specs/blob/main/architecture/flows.md) |
+| **run locally or deploy** | [run and deploy](https://github.com/VSOKO-Project/specs/blob/main/operations/run-and-deploy.md) → [infra setup and Variables](https://github.com/VSOKO-Project/vsoko-infra) |
+| **use the API** | [HTTP and authentication](https://github.com/VSOKO-Project/specs/blob/main/integration/http-and-auth.md) — routes, sessions, envelopes, sorting and source contracts |
+| **diagnose a failure** | [troubleshooting](https://github.com/VSOKO-Project/specs/blob/main/operations/troubleshooting.md) — permissions, imports, AI and configuration |
 
 ## Database schema
 
